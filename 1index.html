@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НЮД — Студия маникюра и обучения | Бишкек</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #EFE8E0;
+      --bg-card: #FAF6F2;
+      --bg-soft: #F2EAE1;
+      --accent-dark: #4A372E;
+      --accent-warm: #8C6D5E;
+      --accent-nude: #D7C2B4;
+      --text-main: #382922;
+      --text-muted: #78645A;
+      --border-subtle: rgba(74, 55, 46, 0.12);
+      --shadow-soft: 0 12px 35px rgba(74, 55, 46, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Формат мобильного мини-сайта (Taplink) */
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-card);
+      min-height: 100vh;
+      box-shadow: var(--shadow-soft);
+      padding: 24px 20px 44px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Декоративное мягкое свечение сверху */
+    .top-glow {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(215, 194, 180, 0.45) 0%, rgba(250, 246, 242, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, section, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Шапка профиля */
+    .profile-header {
+      text-align: center;
+      padding-top: 12px;
+      margin-bottom: 24px;
+    }
+
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      border: 1px solid var(--accent-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+    }
+
+    .avatar-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #6E5448, #4A372E);
+      color: #FAF6F2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .avatar-circle span:first-child {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .avatar-circle span:last-child {
+      font-size: 9px;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      margin-top: 3px;
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--accent-warm);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .bio-tagline {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 340px;
+      margin: 0 auto 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--accent-dark);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #6B9E78;
+    }
+
+    /* Быстрые кнопки Taplink */
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-link:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #FAF6F2;
+      box-shadow: 0 8px 20px rgba(74, 55, 46, 0.22);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-link small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .btn-arrow {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    /* Заголовки секций */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    /* Эстетичный визуальный блок (Editorial SVG + фото) */
+    .editorial-banner {
+      background: linear-gradient(135deg, #EADFD5 0%, #DFCFC1 100%);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .editorial-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .editorial-text p {
+      font-size: 12px;
+      color: var(--text-main);
+      opacity: 0.85;
+    }
+
+    /* Вкладки прайса */
+    .price-section {
+      margin-bottom: 30px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      box-shadow: 0 2px 8px rgba(74, 55, 46, 0.08);
+    }
+
+    .price-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-list.active {
+      display: flex;
+    }
+
+    .price-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(145deg, #F6EDE4, #FFFFFF);
+      border-color: rgba(140, 109, 94, 0.35);
+    }
+
+    .price-info h4 {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
+    }
+
+    .price-info p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .price-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .spa-note {
+      margin-top: 4px;
+      background: #5C4338;
+      color: #FAF6F2;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    /* Блок обучения */
+    .course-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .course-badge {
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      background: var(--bg-soft);
+      color: var(--accent-warm);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .course-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .course-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Форма записи */
+    .booking-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(74, 55, 46, 0.2);
+      background: var(--bg-card);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-dark);
+      background: #FFFFFF;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent-dark);
+      color: #FAF6F2;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-submit:active {
+      opacity: 0.9;
+    }
+
+    .booking-result {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .booking-result a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background: #25D366;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    /* Адрес и контакты */
+    .location-card {
+      background: var(--bg-soft);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .location-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .address-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .address-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .social-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <div class="top-glow"></div>
+
+    <!-- Шапка -->
+    <header class="profile-header">
+      <div class="avatar-ring">
+        <div class="avatar-circle">
+          <span>НЮД</span>
+          <span>studio</span>
+        </div>
+      </div>
+      <h1>НЮД</h1>
+      <div class="subtitle">Маникюр · Обучение · Бишкек</div>
+      <p class="bio-tagline">Эстетика естественной красоты, идеальный нюд и бережный Smart-уход</p>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Ежедневно 10:00 – 22:00 · по записи</span>
+      </div>
+    </header>
+
+    <!-- Быстрые ссылки Taplink -->
+    <section class="quick-links">
+      <a href="#booking" class="btn-link btn-primary">
+        <div>
+          Онлайн-запись на процедуру
+          <small>Выбрать услугу и удобное время</small>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a href="#price" class="btn-link btn-secondary">
+        <div>
+          Прайс-лист на маникюр и педикюр
+          <small>Комплекс «Всё включено» · Smart-уход</small>
+        </div>
+        <span class="btn-arrow">↓</span>
+      </a>
+
+      <a href="https://www.instagram.com/nud.nails_/" target="_blank" rel="noopener" class="btn-link btn-secondary">
+        <div>
+          Запись в Instagram Direct
+          <small>@nud.nails_ · портфолио и сторис</small>
+        </div>
+        <span class="btn-arrow">↗</span>
+      </a>
+
+      <a href="#location" class="btn-link btn-secondary">
+        <div>
+          Адрес студии и ориентир
+          <small>ул. Токтогула, 93 · вход по Тыныстанова</small>
+        </div>
+        <span class="btn-arrow">📍</span>
+      </a>
+    </section>
+
+    <!-- Эстетичный баннер (Editorial SVG без внешних ссылок) -->
+    <section class="editorial-banner">
+      <div class="editorial-text">
+        <h3>Самые аккуратные нюдовые ногти</h3>
+        <p>Чистый маникюр, тонкое укрепление гелем и идеальный френч в уютной атмосфере центра Бишкека.</p>
+      </div>
+      <svg width="74" height="74" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="6" width="68" height="68" rx="34" fill="#FAF6F2" stroke="#8C6D5E" stroke-width="1"/>
+        <path d="M40 18C45 28 53 35 62 40C53 45 45 52 40 62C35 52 27 45 18 40C27 35 35 28 40 18Z" fill="#D7C2B4" fill-opacity="0.65"/>
+        <circle cx="40" cy="40" r="6" fill="#4A372E"/>
+      </svg>
+    </section>
+
+    <!-- Прайс-лист -->
+    <section id="price" class="price-section">
+      <h2 class="section-title">Прайс-лист</h2>
+      <p class="section-desc">Выберите направление, чтобы посмотреть стоимость</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('manicure', this)">Маникюр и ногти</button>
+        <button class="tab-btn" onclick="switchTab('pedicure', this)">Smart-педикюр</button>
+      </div>
+
+      <!-- Вкладка Маникюр -->
+      <div id="tab-manicure" class="price-list active">
+        <div class="price-card featured">
+          <div class="price-info">
+            <h4>Комплекс «Всё включено»</h4>
+            <p>Снятие гель-лака, маникюр, укрепление гелем, покрытие в тон, дизайн на 2 пальчика</p>
+          </div>
+          <div class="price-tag">1300 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Маникюр с покрытием гель-лак</h4>
+            <p>Комбинированный/аппаратный маникюр и однотонное покрытие</p>
+          </div>
+          <div class="price-tag">1100 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Гигиенический маникюр</h4>
+            <p>Аккуратная обработка кутикулы и придание формы без покрытия</p>
+          </div>
+          <div class="price-tag">600 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Наращивание ногтей (1–2 размер)</h4>
+            <p>Моделирование естественной или квадратной/миндальной формы</p>
+          </div>
+          <div class="price-tag">1600 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Наращивание ногтей (3–4 размер)</h4>
+            <p>Моделирование длинных ногтей с архитектурой</p>
+          </div>
+          <div class="price-tag">1800 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Коррекция нарощенных ногтей</h4>
+            <p>Обновление длины, формы и покрытия</p>
+          </div>
+          <div class="price-tag">1500 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Френч / втирка</h4>
+            <p>Дополнение к основному покрытию</p>
+          </div>
+          <div class="price-tag">200 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Снятие гель-лака</h4>
+            <p>Бережное снятие покрытия без последующего нанесения</p>
+          </div>
+          <div class="price-tag">200 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Ремонт / достройка уголка</h4>
+            <p>Восстановление одного ногтя</p>
+          </div>
+          <div class="price-tag">от 50 с</div>
+        </div>
+      </div>
+
+      <!-- Вкладка Педикюр -->
+      <div id="tab-pedicure" class="price-list">
+        <div class="price-card featured">
+          <div class="price-info">
+            <h4>Smart педикюр с покрытием гель-лак</h4>
+            <p>Полная обработка стоп Smart-дисками + эстетичное покрытие</p>
+          </div>
+          <div class="price-tag">1400 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Гигиенический Smart педикюр</h4>
+            <p>Гладкая обработка стоп и пальчиков без покрытия</p>
+          </div>
+          <div class="price-tag">1100 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Экспресс педикюр с покрытием гель-лак</h4>
+            <p>Обработка пальчиков и покрытие гель-лаком</p>
+          </div>
+          <div class="price-tag">1100 с</div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-info">
+            <h4>Снятие покрытия</h4>
+            <p>Деликатное снятие старого гель-лака</p>
+          </div>
+          <div class="price-tag">150 с</div>
+        </div>
+
+        <div class="spa-note">
+          ✨ SPA-уход крем-парафином для нежности кожи — в подарок к процедуре
+        </div>
+      </div>
+    </section>
+
+    <!-- Обучение -->
+    <section class="course-card">
+      <span class="course-badge">Обучение · Бишкек</span>
+      <h3>Базовый курс маникюра</h3>
+      <p>Постановка руки, чистый комбинированный маникюр, работа с базой/гелем и создание идеального нюдового покрытия с нуля.</p>
+      <a href="#booking" class="btn-link btn-secondary" style="justify-content: center;">
+        Узнать программу и даты набора →
+      </a>
+    </section>
+
+    <!-- Форма онлайн-записи -->
+    <section id="booking" class="booking-box">
+      <h2 class="section-title">Онлайн-запись</h2>
+      <p class="section-desc">Оставьте заявку — мы подтвердим свободное окошко</p>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="clientName">Ваше имя</label>
+          <input type="text" id="clientName" class="form-control" placeholder="Например, Айгерим" required>
+        </div>
+
+        <div class="form-group">
+          <label for="clientContact">Ваш WhatsApp или ник в Instagram</label>
+          <input type="text" id="clientContact" class="form-control" placeholder="+996 (___) __-__-__ или @ник" required>
+        </div>
+
+        <div class="form-group">
+          <label for="serviceSelect">Выберите услугу</label>
+          <select id="serviceSelect" class="form-control">
+            <option value="Комплекс «Всё включено» (1300 с)">Комплекс «Всё включено» — 1300 с</option>
+            <option value="Маникюр с покрытием гель-лак (1100 с)">Маникюр с покрытием гель-лак — 1100 с</option>
+            <option value="Гигиенический маникюр (600 с)">Гигиенический маникюр — 600 с</option>
+            <option value="Наращивание ногтей 1–2 размер (1600 с)">Наращивание ногтей 1–2 размер — 1600 с</option>
+            <option value="Наращивание ногтей 3–4 размер (1800 с)">Наращивание ногтей 3–4 размер — 1800 с</option>
+            <option value="Коррекция нарощенных ногтей (1500 с)">Коррекция нарощенных ногтей — 1500 с</option>
+            <option value="Smart педикюр с покрытием гель-лак (1400 с)">Smart педикюр с покрытием — 1400 с</option>
+            <option value="Гигиенический Smart педикюр (1100 с)">Гигиенический Smart педикюр — 1100 с</option>
+            <option value="Базовый курс обучения">Базовый курс обучения маникюру</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bookingTime">Удобный день и время</label>
+          <input type="text" id="bookingTime" class="form-control" placeholder="Например, завтра после 15:00" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Сформировать запись</button>
+      </form>
+
+      <div id="bookingResult" class="booking-result">
+        <p><strong>Заявка готова!</strong> Нажмите кнопку ниже, чтобы отправить её администратору в WhatsApp:</p>
+        <a id="waLink" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- Адрес и контакты -->
+    <section id="location" class="location-card">
+      <h3>Ждём вас в студии</h3>
+      <p class="address-text">г. Бишкек, ул. Токтогула, 93</p>
+      <p class="address-hint">Студия VOLOS · вход со стороны ул. Тыныстанова<br>График работы: 10:00 – 22:00</p>
+
+      <div class="social-row">
+        <a href="https://www.instagram.com/nud.nails_/" target="_blank" rel="noopener" class="social-btn">Instagram @nud.nails_</a>
+        <a href="https://2gis.kg/bishkek/search/%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0%2093" target="_blank" rel="noopener" class="social-btn">Открыть в 2ГИС</a>
+      </div>
+    </section>
+
+    <footer>
+      НЮД · Студия маникюра и обучения · Бишкек
+    </footer>
+  </main>
+
+  <script>
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.price-list').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('clientContact').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      const time = document.getElementById('bookingTime').value.trim();
+
+      // Замени 996700000000 на реальный номер WhatsApp студии перед сдачей проекта
+      const studioPhone = '996700000000';
+      const message = `Здравствуйте! Хочу записаться в студию НЮД:\n• Имя: ${name}\n• Контакт: ${contact}\n• Услуга: ${service}\n• Время: ${time}`;
+      const encoded = encodeURIComponent(message);
+
+      const waBtn = document.getElementById('waLink');
+      waBtn.href = `https://wa.me/${studioPhone}?text=${encoded}`;
+
+      document.getElementById('bookingResult').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
